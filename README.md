@@ -33,6 +33,44 @@ frontend, Vercel serverless functions on the backend, and Neon Postgres for shar
   failed saves, each with a retry path. User text is always rendered as plain text.
 - **Responsive, accessible UI** with visible focus states, 44px+ tap targets and no
   horizontal overflow on desktop, tablet or mobile.
+- **Editorial dining-guide design** with real food photography, a self-hosted variable
+  font, skeletons, illustrated empty states and reduced-motion support.
+
+## Design
+
+The interface is an “editorial dining guide”: a warm ivory canvas, a restrained Zomato-red
+accent, heavy geometric headings paired with a Georgia italic phrase, and food photography
+that carries the page. Every restaurant is matched to a cuisine photo (Indian, Italian,
+Chinese, South Indian, café, or a general dining fallback) in the frontend, so adding a
+restaurant to the database needs no image work.
+
+- **Imagery** — WebP covers and thumbnails, lazy-loaded below the fold, with width/height
+  attributes reserved to prevent layout shift. Decorative images use empty `alt` text so
+  screen readers are not interrupted; the restaurant's data carries the meaning.
+- **Hierarchy** — split hero with a live search, cuisine “chips” with photos, image-first
+  result cards, a cover-led restaurant page and a two-column review composer with tips.
+- **States** — shimmering skeletons while data loads, custom SVG illustrations for empty
+  and error states, and a sticky “Write a review” bar on phones.
+- **Motion** — short fade-and-rise page transitions, disabled automatically under
+  `prefers-reduced-motion`.
+- **Accessibility** — keyboard-operable star selector with a live rating caption, visible
+  focus rings, skip link, labelled landmarks, and text that meets WCAG AA contrast.
+
+### Credits
+
+- **Photography** from [Unsplash](https://unsplash.com) under the Unsplash License
+  (free to use; attribution appreciated):
+  [hero spread](https://images.unsplash.com/photo-1504674900247-0877df9cc836),
+  [Indian](https://images.unsplash.com/photo-1631452180519-c014fe946bc7),
+  [Italian](https://images.unsplash.com/photo-1551183053-bf91a1d81141),
+  [Chinese](https://images.unsplash.com/photo-1585032226651-759b368d7246),
+  [South Indian](https://images.unsplash.com/photo-1589301760014-d929f3979dbc),
+  [café](https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb),
+  [dining room](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4).
+  Images were cropped and converted to WebP for this project.
+- **Typeface** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) by
+  Tokotype, SIL Open Font License 1.1, self-hosted as a variable WOFF2.
+- **Accent type** Georgia, available system-wide.
 
 ## Tech stack
 
@@ -65,6 +103,9 @@ frontend, Vercel serverless functions on the backend, and Neon Postgres for shar
 │   ├── seed-data.json      # Sample restaurants and reviews
 │   ├── seed.js             # Idempotent seed script
 │   └── dev-server.js       # Local static + API server for development
+├── assets/
+│   ├── img/                # WebP cuisine covers and thumbnails
+│   └── fonts/              # Self-hosted Plus Jakarta Sans variable WOFF2
 ├── .env.example            # Empty template committed to GitHub
 ├── vercel.json             # Vercel function configuration
 └── package.json
@@ -275,10 +316,11 @@ checks, and end-to-end browser tests at 390px, 768px and 1280px widths.
 - [x] No blank pages; no technical details are shown to users.
 - [x] Tested at 390px (mobile), 768px (tablet) and 1280px (desktop): single-column
       mobile, 44px+ targets, sticky review CTA, no horizontal overflow.
-- [x] Zomato-inspired red palette (`#E23744`), green rating badges, card styling and
-      consistent stars/rating badges across both pages.
+- [x] Zomato-inspired red palette (`#E23744`), green rating badges and a consistent
+      editorial system: warm ivory surfaces, food photography, serif display accents and
+      matching rating badges/stars across all views.
 - [x] Lighthouse: **100 Accessibility, 100 Best Practices, 100 SEO** on the search,
-      restaurant and review pages.
+      restaurant and review pages; **97/99 Performance** (mobile/desktop).
 
 ### Non-functional
 
@@ -291,5 +333,6 @@ checks, and end-to-end browser tests at 390px, 768px and 1280px widths.
 ## Out of scope (per PRD)
 
 Ordering, cart, payments, delivery, accounts, profiles, spam control, editing/deleting
-reviews, restaurant CRUD from the UI, dish search, photos, likes, replies, reporting,
-maps, moderation, admin dashboards and notifications.
+reviews, restaurant CRUD from the UI, dish search, user-uploaded photos, likes, replies,
+reporting, maps, moderation, admin dashboards and notifications. The food photography in
+this project is fixed decorative artwork mapped by cuisine; visitors cannot upload images.

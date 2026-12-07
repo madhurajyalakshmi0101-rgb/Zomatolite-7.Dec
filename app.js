@@ -32,7 +32,67 @@ const ICONS = {
   alert: '<path d="M12 8v5"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
   spark: '<path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.4 6.3"/><path d="M20 5v6h-6"/>',
+  utensils: '<path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-1.7 1.5-2.5 3.7-2.5 6 0 2 .8 3 2.5 3s2.5-1 2.5-3c0-2.3-.8-4.5-2.5-6Z"/><path d="M17 12v9"/>',
+  camera: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z"/>',
 };
+
+const CUISINE_MEDIA = [
+  {
+    key: 'south-indian',
+    label: 'South Indian',
+    query: 'south indian',
+    tokens: ['south indian', 'south-indian', 'dosa', 'idli'],
+    src: 'assets/img/south-indian.webp',
+    thumb: 'assets/img/south-indian-thumb.webp',
+  },
+  {
+    key: 'indian',
+    label: 'Indian',
+    query: 'indian',
+    tokens: ['indian', 'curry', 'biryani', 'mughlai', 'punjabi'],
+    src: 'assets/img/indian.webp',
+    thumb: 'assets/img/indian-thumb.webp',
+  },
+  {
+    key: 'italian',
+    label: 'Italian',
+    query: 'italian',
+    tokens: ['italian', 'pasta', 'pizza', 'risotto'],
+    src: 'assets/img/italian.webp',
+    thumb: 'assets/img/italian-thumb.webp',
+  },
+  {
+    key: 'chinese',
+    label: 'Chinese',
+    query: 'chinese',
+    tokens: ['chinese', 'asian', 'noodle', 'thai', 'dim sum'],
+    src: 'assets/img/chinese.webp',
+    thumb: 'assets/img/chinese-thumb.webp',
+  },
+  {
+    key: 'cafe',
+    label: 'Café',
+    query: 'cafe',
+    tokens: ['cafe', 'café', 'coffee', 'bakery', 'dessert'],
+    src: 'assets/img/cafe.webp',
+    thumb: 'assets/img/cafe-thumb.webp',
+  },
+];
+
+const DEFAULT_MEDIA = {
+  src: 'assets/img/dining.webp',
+  thumb: 'assets/img/dining-thumb.webp',
+};
+
+function mediaFor(restaurant) {
+  const cuisine = String(restaurant?.cuisine || '').toLowerCase();
+
+  return (
+    CUISINE_MEDIA.find((entry) => entry.tokens.some((token) => cuisine.includes(token))) ||
+    DEFAULT_MEDIA
+  );
+}
 
 function icon(name, className = 'icon') {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -114,6 +174,62 @@ function metaItem(iconName, text) {
     icon(iconName),
     el('span', { text }),
   ]);
+}
+
+function photo(src, { width, height, eager = false, className } = {}) {
+  return el('img', {
+    ...(className ? { className } : {}),
+    attrs: {
+      src,
+      alt: '',
+      width,
+      height,
+      loading: eager ? 'eager' : 'lazy',
+      decoding: 'async',
+      ...(eager ? { fetchpriority: 'high' } : {}),
+    },
+  });
+}
+
+const STATE_ART = {
+  search: `<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="80" cy="80" r="62" fill="#fff8f2"/>
+    <circle cx="70" cy="70" r="30" fill="#fffdfb" stroke="#e2d4c9" stroke-width="2.5"/>
+    <circle cx="70" cy="70" r="18" stroke="#e9a13b" stroke-width="3"/>
+    <path d="M92 92l16 16" stroke="#b81f2b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M63 63c2-4 6-6 10-6" stroke="#e9a13b" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    <circle cx="112" cy="48" r="4" fill="#e23744" opacity=".22"/>
+    <circle cx="46" cy="116" r="5" fill="#e9a13b" opacity=".3"/>
+  </svg>`,
+  plate: `<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="80" cy="82" r="58" fill="#fff8f2"/>
+    <circle cx="80" cy="82" r="42" fill="#fffdfb" stroke="#e2d4c9" stroke-width="2.5"/>
+    <circle cx="80" cy="82" r="30" stroke="#eadfd7" stroke-width="2" stroke-dasharray="4 6"/>
+    <path d="m80 66 4.8 9.7 10.7 1.6-7.7 7.5 1.8 10.6-9.6-5.1-9.6 5.1 1.8-10.6-7.7-7.5 10.7-1.6L80 66Z" fill="#e9a13b"/>
+    <path d="M36 52v56" stroke="#dccfc5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M124 50v60" stroke="#dccfc5" stroke-width="3" stroke-linecap="round"/>
+  </svg>`,
+  pin: `<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="80" cy="80" r="60" fill="#fff8f2"/>
+    <circle cx="80" cy="80" r="46" stroke="#e2d4c9" stroke-width="2" stroke-dasharray="5 8"/>
+    <path d="M80 44c-13 0-23 10-23 23 0 17 23 39 23 39s23-22 23-39c0-13-10-23-23-23Z" fill="#fffdfb" stroke="#b81f2b" stroke-width="3"/>
+    <circle cx="80" cy="67" r="8" fill="#e23744"/>
+  </svg>`,
+  error: `<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="80" cy="80" r="60" fill="#fff8f2"/>
+    <path d="M42 84h76a38 38 0 0 1-76 0Z" fill="#fffdfb" stroke="#e2d4c9" stroke-width="2.5"/>
+    <path d="M40 84h80" stroke="#e2d4c9" stroke-width="2.5"/>
+    <path d="M64 76c0-4 3-5 3-9M76 76c0-4 3-5 3-9" stroke="#e9a13b" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="112" cy="52" r="16" fill="#e23744"/>
+    <path d="M112 45v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M112 59h.01" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </svg>`,
+};
+
+function stateArt(kind) {
+  const art = el('div', { className: 'state-art', attrs: { 'aria-hidden': 'true' } });
+  art.innerHTML = STATE_ART[kind] || STATE_ART.search;
+  return art;
 }
 
 function ratingLabel(average) {
@@ -228,11 +344,12 @@ function errorPanel({ title, message, onRetry }) {
     attrs: { role: 'alert' },
   });
 
-  panel.append(el('h2', { text: title }));
-  panel.append(el('p', { text: message }));
+  const body = el('div', { className: 'error-panel__body' });
+  body.append(el('h2', { text: title }));
+  body.append(el('p', { text: message }));
 
   if (onRetry) {
-    panel.append(
+    body.append(
       el(
         'button',
         {
@@ -245,6 +362,7 @@ function errorPanel({ title, message, onRetry }) {
     );
   }
 
+  panel.append(el('div', { className: 'error-panel__icon' }, [icon('alert')]), body);
   return panel;
 }
 
@@ -392,33 +510,135 @@ function renderHome() {
   document.title = 'Zomato Lite — Find a restaurant. Read the truth.';
 
   const section = el('section', { className: 'home' });
-  const hero = el('div', { className: 'home-hero' });
+  section.append(buildHomeHero(), buildCuisineBrowse());
+  section.append(
+    el('div', { className: 'home-dynamic', attrs: { id: 'home-dynamic' } })
+  );
 
-  hero.append(el('p', { className: 'eyebrow', text: 'Restaurant ratings & reviews' }));
-  hero.append(
+  app.replaceChildren(section);
+  renderHomeDynamic();
+}
+
+function buildHomeHero() {
+  const hero = el('div', { className: 'home-hero' });
+  const copy = el('div', { className: 'home-hero__copy' });
+
+  copy.append(
+    el('p', { className: 'eyebrow' }, [
+      icon('spark'),
+      el('span', { text: 'The honest dining guide' }),
+    ])
+  );
+  copy.append(
     el('h1', {}, [
       'Find a restaurant.',
       el('br'),
       el('span', { className: 'accent', text: 'Read the truth.' }),
     ])
   );
-  hero.append(
+  copy.append(
     el('p', {
       className: 'lede',
       text:
         'Search by restaurant, cuisine or location. No account, no ordering — just honest ratings and reviews from real diners.',
     })
   );
-  hero.append(createSearchForm());
+  copy.append(createSearchForm());
+  copy.append(
+    el('ul', { className: 'trust-row' }, [
+      trustItem('No account needed'),
+      trustItem('Anonymous reviews'),
+      trustItem('No ordering'),
+    ])
+  );
 
-  const dynamic = el('div', {
-    className: 'home-dynamic',
-    attrs: { id: 'home-dynamic' },
+  hero.append(copy, buildHeroMedia());
+  return hero;
+}
+
+function trustItem(text) {
+  return el('li', {}, [icon('check'), el('span', { text })]);
+}
+
+function buildHeroMedia() {
+  const media = el('div', { className: 'home-hero__media' });
+
+  const figure = el('figure', { className: 'hero-photo' });
+  figure.append(
+    photo('assets/img/hero-dining.webp', { width: 1200, height: 900, eager: true })
+  );
+  figure.append(
+    el('figcaption', { className: 'hero-photo__caption' }, [
+      icon('camera'),
+      el('span', { text: 'A table worth talking about' }),
+    ])
+  );
+
+  const note = el('div', { className: 'hero-note' }, [
+    el('span', { className: 'hero-note__icon' }, [icon('star')]),
+    el('div', {}, [
+      el('p', { className: 'hero-note__title', text: 'Honest ratings, no account' }),
+      el('p', {
+        className: 'hero-note__text',
+        text: 'Real diners. Real opinions. Always anonymous.',
+      }),
+    ]),
+  ]);
+
+  media.append(figure, note);
+  return media;
+}
+
+function buildCuisineBrowse() {
+  const section = el('section', {
+    className: 'cuisine-browse',
+    attrs: { id: 'cuisine-browse', 'aria-labelledby': 'cuisine-heading' },
   });
 
-  section.append(hero, dynamic);
-  app.replaceChildren(section);
-  renderHomeDynamic();
+  section.append(
+    el('div', { className: 'section-head' }, [
+      el('div', {}, [
+        el('p', { className: 'eyebrow', text: 'Browse by craving' }),
+        el('h2', { attrs: { id: 'cuisine-heading' }, text: 'What are you in the mood for?' }),
+      ]),
+      el('p', { className: 'section-note', text: 'One tap starts a search.' }),
+    ])
+  );
+
+  const chips = el('div', { className: 'cuisine-chips' });
+
+  for (const cuisine of CUISINE_MEDIA) {
+    chips.append(
+      el(
+        'button',
+        {
+          className: 'cuisine-chip',
+          attrs: {
+            type: 'button',
+            'aria-label': `Search ${cuisine.label} restaurants`,
+          },
+          on: {
+            click: () => {
+              const input = document.getElementById('search-input');
+              if (input) {
+                input.value = cuisine.query;
+              }
+              performSearch(cuisine.query);
+              requestAnimationFrame(scrollToDynamic);
+            },
+          },
+        },
+        [
+          photo(cuisine.thumb, { width: 80, height: 80 }),
+          el('span', { text: cuisine.label }),
+          icon('arrowRight'),
+        ]
+      )
+    );
+  }
+
+  section.append(chips);
+  return section;
 }
 
 function createSearchForm() {
@@ -471,7 +691,10 @@ function createSearchForm() {
     text: 'Try a cuisine, a location or part of a restaurant name.',
   });
 
-  form.append(field, submit, error, hint);
+  const bar = el('div', { className: 'search-bar' });
+  bar.append(field, submit);
+
+  form.append(bar, error, hint);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -488,16 +711,23 @@ function renderHomeDynamic() {
     return;
   }
 
+  const browse = document.getElementById('cuisine-browse');
   container.replaceChildren();
 
   if (state.status === 'loading' || state.status === 'idle') {
     app.setAttribute('aria-busy', 'true');
-    container.append(loadingRow('Loading restaurants…'));
+    if (browse) {
+      browse.hidden = false;
+    }
+    container.append(loadingRow('Loading restaurants…'), skeletonResults());
     return;
   }
 
   if (state.status === 'error') {
     app.setAttribute('aria-busy', 'false');
+    if (browse) {
+      browse.hidden = true;
+    }
     container.append(
       errorPanel({
         title: 'Restaurants could not be loaded',
@@ -511,16 +741,90 @@ function renderHomeDynamic() {
   app.setAttribute('aria-busy', 'false');
 
   if (state.lastResults !== null) {
+    if (browse) {
+      browse.hidden = true;
+    }
     container.append(resultsBlock(state.lastResults));
     return;
   }
 
-  container.append(
-    el('div', { className: 'home-prompt' }, [
-      el('div', { className: 'home-prompt__mark' }, [icon('star')]),
-      el('p', { text: 'Search by restaurant, cuisine or location to get started.' }),
-    ])
+  if (browse) {
+    browse.hidden = false;
+  }
+
+  container.append(homePrompt(), buildHowItWorks());
+}
+
+function homePrompt() {
+  return el('div', { className: 'home-prompt' }, [
+    el('div', { className: 'home-prompt__mark' }, [icon('compass')]),
+    el('div', {}, [
+      el('p', {
+        className: 'home-prompt__title',
+        text: 'Start with a name, a cuisine or a neighbourhood.',
+      }),
+      el('p', {
+        className: 'home-prompt__text',
+        text: 'Search by restaurant, cuisine or location to get started.',
+      }),
+    ]),
+  ]);
+}
+
+function buildHowItWorks() {
+  const steps = [
+    {
+      icon: 'search',
+      title: 'Search',
+      text: 'Find a place by name, cuisine or location.',
+    },
+    {
+      icon: 'star',
+      title: 'Read',
+      text: 'See the overall rating and every guest review.',
+    },
+    {
+      icon: 'utensils',
+      title: 'Share',
+      text: 'Leave a rating and help the next diner decide.',
+    },
+  ];
+
+  return el(
+    'div',
+    { className: 'how-it-works' },
+    steps.map((step) =>
+      el('article', { className: 'how-step' }, [
+        el('div', { className: 'how-step__top' }, [
+          el('span', { className: 'how-step__icon' }, [icon(step.icon)]),
+          el('h3', { text: step.title }),
+        ]),
+        el('p', { text: step.text }),
+      ])
+    )
   );
+}
+
+function skeletonResults() {
+  const wrap = el('div', {
+    className: 'skeleton-results',
+    attrs: { 'aria-hidden': 'true' },
+  });
+
+  for (let index = 0; index < 2; index += 1) {
+    wrap.append(
+      el('div', { className: 'skeleton-card skeleton-card--result' }, [
+        el('div', { className: 'skeleton-media' }),
+        el('div', { className: 'skeleton-body' }, [
+          el('div', { className: 'skeleton-line skeleton-line--lg' }),
+          el('div', { className: 'skeleton-line skeleton-line--md' }),
+          el('div', { className: 'skeleton-line skeleton-line--sm' }),
+        ]),
+      ])
+    );
+  }
+
+  return wrap;
 }
 
 function performSearch(rawTerm) {
@@ -565,6 +869,18 @@ function performSearch(rawTerm) {
 
   state.lastResults = matches.slice().sort(compareRestaurants);
   renderHomeDynamic();
+  requestAnimationFrame(scrollToDynamic);
+}
+
+function scrollToDynamic() {
+  const target = document.getElementById('home-dynamic');
+
+  if (!target) {
+    return;
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }
 
 function clearSearch() {
@@ -589,7 +905,7 @@ function resultsBlock(results) {
 
   if (!results.length) {
     const empty = el('div', { className: 'empty-state' }, [
-      el('div', { className: 'empty-icon' }, [icon('search')]),
+      stateArt('search'),
       el('h2', { text: 'No restaurants found' }),
       el('p', { text: 'Try a different restaurant name, cuisine or location.' }),
       el('button', {
@@ -622,33 +938,47 @@ function resultsBlock(results) {
 
   for (const restaurant of results) {
     const item = el('li');
+    const media = mediaFor(restaurant);
     const card = el('a', {
       className: 'result-card',
       attrs: { href: `#/restaurant/${restaurant.id}` },
     });
 
     card.append(
-      el('div', { className: 'result-card__top' }, [
-        el('h3', { text: restaurant.name }),
-        ratingBadge(restaurant.avg_rating, restaurant.rating_count),
+      el('div', { className: 'result-card__media' }, [
+        photo(media.src, { width: 900, height: 576 }),
+        el('div', { className: 'result-card__media-top' }, [
+          ratingBadge(restaurant.avg_rating, restaurant.rating_count),
+          el('span', { className: 'result-card__type', text: restaurant.type }),
+        ]),
       ])
     );
 
-    card.append(
+    const body = el('div', { className: 'result-card__body' });
+    body.append(el('h3', { text: restaurant.name }));
+    body.append(
       el('p', { className: 'card-meta' }, [
         metaItem('pin', restaurant.location),
         metaItem('bowl', restaurant.cuisine),
-        metaItem('store', restaurant.type),
       ])
     );
 
-    card.append(
-      el('span', { className: 'card-cta' }, [
-        el('span', { text: 'View reviews' }),
-        icon('arrowRight'),
+    const cardLabel =
+      restaurant.rating_count > 0 && restaurant.avg_rating !== null
+        ? `${ratingLabel(restaurant.avg_rating)} · ${formatCount(restaurant.rating_count)}`
+        : 'No ratings yet';
+
+    body.append(
+      el('div', { className: 'result-card__foot' }, [
+        el('span', { className: 'result-card__label', text: cardLabel }),
+        el('span', { className: 'card-cta' }, [
+          el('span', { text: 'View reviews' }),
+          icon('arrowRight'),
+        ]),
       ])
     );
 
+    card.append(body);
     item.append(card);
     list.append(item);
   }
@@ -670,19 +1000,23 @@ function renderLoadingView() {
   view.append(loadingRow('Loading restaurant…'));
 
   view.append(
-    el('div', { className: 'card skeleton-card' }, [
-      el('div', { className: 'skeleton-line skeleton-line--lg' }),
-      el('div', { className: 'skeleton-line skeleton-line--md' }),
-      el('div', { className: 'skeleton-line skeleton-line--sm' }),
-      el('div', { className: 'skeleton-line skeleton-line--md' }),
+    el('div', { className: 'skeleton-card skeleton-hero', attrs: { 'aria-hidden': 'true' } }, [
+      el('div', { className: 'skeleton-media skeleton-media--hero' }),
+      el('div', { className: 'skeleton-body' }, [
+        el('div', { className: 'skeleton-line skeleton-line--sm' }),
+        el('div', { className: 'skeleton-line skeleton-line--lg' }),
+        el('div', { className: 'skeleton-line skeleton-line--md' }),
+      ]),
     ])
   );
 
   view.append(
-    el('div', { className: 'skeleton-card skeleton-card--plain' }, [
-      el('div', { className: 'skeleton-line skeleton-line--sm' }),
-      el('div', { className: 'skeleton-line skeleton-line--lg' }),
-      el('div', { className: 'skeleton-line skeleton-line--md' }),
+    el('div', { className: 'skeleton-card', attrs: { 'aria-hidden': 'true' } }, [
+      el('div', { className: 'skeleton-body' }, [
+        el('div', { className: 'skeleton-line skeleton-line--sm' }),
+        el('div', { className: 'skeleton-line skeleton-line--lg' }),
+        el('div', { className: 'skeleton-line skeleton-line--md' }),
+      ]),
     ])
   );
 
@@ -760,31 +1094,36 @@ function backToSearchLink() {
 }
 
 function buildRestaurantSummary(restaurant, ratingInfo) {
-  const card = el('header', { className: 'card restaurant-hero' });
+  const header = el('header', { className: 'restaurant-hero' });
+  const media = mediaFor(restaurant);
 
-  const info = el('div', { className: 'restaurant-hero__info' });
-  info.append(el('p', { className: 'eyebrow', text: 'Restaurant' }));
-  info.append(el('h1', { className: 'restaurant-title', text: restaurant.name }));
-
-  const meta = el('div', { className: 'meta-row' }, [
-    metaItem('pin', restaurant.location),
-    metaItem('bowl', restaurant.cuisine),
-    metaItem('store', restaurant.type),
-  ]);
-  info.append(meta);
-
-  const side = el('div', { className: 'restaurant-hero__side' });
-  side.append(ratingPanel(ratingInfo));
-  side.append(
-    el('a', {
-      className: 'btn btn-primary',
-      attrs: { href: `#/restaurant/${restaurant.id}/review` },
-      text: 'Write a review',
-    })
+  const mediaWrap = el('div', { className: 'restaurant-hero__media' });
+  mediaWrap.append(photo(media.src, { width: 900, height: 576, eager: true }));
+  mediaWrap.append(
+    el('div', { className: 'restaurant-hero__overlay' }, [
+      el('p', { className: 'eyebrow eyebrow--light', text: 'Restaurant' }),
+      el('h1', { className: 'restaurant-title', text: restaurant.name }),
+      el('div', { className: 'meta-row meta-row--light' }, [
+        metaItem('pin', restaurant.location),
+        metaItem('bowl', restaurant.cuisine),
+        metaItem('store', restaurant.type),
+      ]),
+    ])
   );
 
-  card.append(info, side);
-  return card;
+  const body = el('div', { className: 'restaurant-hero__body' }, [
+    ratingPanel(ratingInfo),
+    el('div', { className: 'restaurant-hero__side' }, [
+      el('a', {
+        className: 'btn btn-primary',
+        attrs: { href: `#/restaurant/${restaurant.id}/review` },
+        text: 'Write a review',
+      }),
+    ]),
+  ]);
+
+  header.append(mediaWrap, body);
+  return header;
 }
 
 function ratingPanel(ratingInfo) {
@@ -798,22 +1137,53 @@ function ratingPanel(ratingInfo) {
   }
 
   panel.append(
-    el(
-      'span',
-      {
-        className: 'rating-badge rating-badge--lg',
-        attrs: {
-          'aria-label': `Rated ${ratingInfo.average.toFixed(1)} out of 5 from ${formatCount(
-            ratingInfo.count
-          )}`,
+    el('div', { className: 'rating-panel__row' }, [
+      el(
+        'span',
+        {
+          className: 'rating-badge rating-badge--lg',
+          attrs: {
+            'aria-label': `Rated ${ratingInfo.average.toFixed(1)} out of 5 from ${formatCount(
+              ratingInfo.count
+            )}`,
+          },
         },
-      },
-      [icon('star'), el('span', { text: ratingInfo.average.toFixed(1) })]
-    )
+        [icon('star'), el('span', { text: ratingInfo.average.toFixed(1) })]
+      ),
+      el('div', { className: 'rating-panel__meta' }, [
+        el('p', { className: 'rating-label', text: ratingInfo.label }),
+        el('p', { className: 'rating-count', text: formatCount(ratingInfo.count) }),
+      ]),
+    ])
   );
-  panel.append(el('p', { className: 'rating-label', text: ratingInfo.label }));
-  panel.append(el('p', { className: 'rating-count', text: formatCount(ratingInfo.count) }));
+
+  panel.append(fractionalStars(ratingInfo.average));
   return panel;
+}
+
+function fractionalStars(average) {
+  const wrap = el('span', {
+    className: 'stars-fraction',
+    attrs: { role: 'img', 'aria-label': `${average.toFixed(1)} out of 5 stars` },
+  });
+
+  wrap.append(
+    el('span', {
+      className: 'stars-fraction__base',
+      attrs: { 'aria-hidden': 'true' },
+      text: '★★★★★',
+    })
+  );
+
+  const fill = el('span', {
+    className: 'stars-fraction__fill',
+    attrs: { 'aria-hidden': 'true' },
+    text: '★★★★★',
+  });
+  fill.style.width = `${Math.max(0, Math.min(100, (average / 5) * 100))}%`;
+  wrap.append(fill);
+
+  return wrap;
 }
 
 function reviewsBlock(reviews, restaurant) {
@@ -825,7 +1195,7 @@ function reviewsBlock(reviews, restaurant) {
   if (!reviews.length) {
     section.append(
       el('div', { className: 'empty-state' }, [
-        el('div', { className: 'empty-icon' }, [icon('star')]),
+        stateArt('plate'),
         el('h2', { text: 'No reviews yet. Be the first to review' }),
         el('p', { text: 'Share a rating to help the next diner decide.' }),
         el('a', {
@@ -950,13 +1320,15 @@ function renderReviewPage(restaurant) {
   card.append(el('h1', { text: 'Write a review' }));
 
   const context = el('div', { className: 'restaurant-context' });
-  context.append(
-    el('div', {
-      className: 'restaurant-context__mark',
-      attrs: { 'aria-hidden': 'true' },
-      text: restaurant.name.charAt(0).toUpperCase(),
-    })
+  const contextMedia = mediaFor(restaurant);
+  const contextMark = el('div', {
+    className: 'restaurant-context__mark',
+    attrs: { 'aria-hidden': 'true' },
+  });
+  contextMark.append(
+    photo(contextMedia.src, { width: 900, height: 576 })
   );
+  context.append(contextMark);
 
   const contextText = el('div');
   contextText.append(el('p', { className: 'restaurant-context__name', text: restaurant.name }));
@@ -1006,7 +1378,13 @@ function renderReviewPage(restaurant) {
     starsWrap.append(label);
   }
 
-  starField.append(starsWrap);
+  const starCaption = el('p', {
+    className: 'star-caption',
+    attrs: { 'aria-live': 'polite' },
+    text: 'Tap a star to rate',
+  });
+
+  starField.append(starsWrap, starCaption);
 
   const ratingError = el('p', {
     className: 'field-error',
@@ -1080,6 +1458,10 @@ function renderReviewPage(restaurant) {
     for (const label of starLabels) {
       label.classList.toggle('is-filled', Number(label.dataset.value) <= value);
     }
+
+    starCaption.textContent = value
+      ? `${value} ${value === 1 ? 'star' : 'stars'} · ${ratingLabel(value)}`
+      : 'Tap a star to rate';
   }
 
   function hideError(node) {
@@ -1236,9 +1618,67 @@ function renderReviewPage(restaurant) {
   });
 
   card.append(form);
-  view.append(card);
+
+  const layout = el('div', { className: 'review-layout' });
+  layout.append(card, reviewAside(restaurant));
+
+  view.append(layout);
   app.replaceChildren(view);
   consumeFlash();
+}
+
+function reviewAside(restaurant) {
+  const media = mediaFor(restaurant);
+  const aside = el('aside', {
+    className: 'review-aside',
+    attrs: { 'aria-label': 'Review tips' },
+  });
+
+  const info = el('div', { className: 'aside-card aside-card--info' });
+  const cover = el('div', { className: 'aside-cover' });
+  cover.append(photo(media.src, { width: 900, height: 576 }));
+
+  const body = el('div', { className: 'aside-body' });
+  body.append(el('p', { className: 'aside-kicker', text: 'You are reviewing' }));
+  body.append(el('p', { className: 'aside-name', text: restaurant.name }));
+  body.append(
+    el('p', {
+      className: 'aside-meta',
+      text: `${restaurant.location} · ${restaurant.cuisine} · ${restaurant.type}`,
+    })
+  );
+
+  const ratingRow = el('div', { className: 'aside-rating' });
+  if (restaurant.rating_count > 0 && restaurant.avg_rating !== null) {
+    ratingRow.append(ratingBadge(restaurant.avg_rating, restaurant.rating_count));
+    ratingRow.append(
+      el('span', {
+        className: 'aside-rating__label',
+        text: `${ratingLabel(restaurant.avg_rating)} · ${formatCount(restaurant.rating_count)}`,
+      })
+    );
+  } else {
+    ratingRow.append(el('span', { className: 'rating-empty', text: 'No ratings yet' }));
+  }
+  body.append(ratingRow);
+
+  info.append(cover, body);
+
+  const tips = el('div', { className: 'aside-card tips-card' }, [
+    el('h2', { text: 'Make it useful' }),
+    el('ul', {}, [
+      tipRow('utensils', 'Say what you ate — the dish makes a review memorable.'),
+      tipRow('star', 'Rate the whole visit: food, service and vibe.'),
+      tipRow('check', 'Keep it honest and kind. It is anonymous either way.'),
+    ]),
+  ]);
+
+  aside.append(info, tips);
+  return aside;
+}
+
+function tipRow(iconName, text) {
+  return el('li', {}, [icon(iconName), el('span', { text })]);
 }
 
 // ---------------------------------------------------------------------------
@@ -1250,6 +1690,7 @@ function renderLoadError(message) {
   app.setAttribute('aria-busy', 'false');
 
   const view = el('section', { className: 'state-view' });
+  view.append(stateArt('error'));
   view.append(el('p', { className: 'eyebrow', text: 'Connection problem' }));
   view.append(el('h1', { text: 'We could not load the app' }));
   view.append(el('p', { text: message }));
@@ -1273,6 +1714,7 @@ function renderRestaurantNotFound() {
   app.setAttribute('aria-busy', 'false');
 
   const view = el('section', { className: 'state-view' });
+  view.append(stateArt('pin'));
   view.append(el('p', { className: 'eyebrow', text: 'Not found' }));
   view.append(el('h1', { text: 'Restaurant not found' }));
   view.append(
@@ -1296,6 +1738,7 @@ function renderPageNotFound() {
   app.setAttribute('aria-busy', 'false');
 
   const view = el('section', { className: 'state-view' });
+  view.append(stateArt('search'));
   view.append(el('p', { className: 'eyebrow', text: '404' }));
   view.append(el('h1', { text: 'Page not found' }));
   view.append(el('p', { text: 'The page you are looking for does not exist.' }));

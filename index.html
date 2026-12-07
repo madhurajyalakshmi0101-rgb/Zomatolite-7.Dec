@@ -8,7 +8,16 @@
       name="description"
       content="Zomato Lite is a simple, anonymous way to search restaurants, read honest ratings and reviews, and share your own. No account needed."
     />
-    <meta name="theme-color" content="#e23744" />
+    <meta name="theme-color" content="#fbf8f4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zomato Lite — Find a restaurant. Read the truth." />
+    <meta
+      property="og:description"
+      content="Search by restaurant, cuisine or location. Read honest ratings and reviews from real diners — no account needed."
+    />
+    <meta property="og:image" content="https://zomatolite-7-dec.vercel.app/assets/img/hero-dining.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e23744'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -21,7 +30,16 @@
           <span class="brand-mark" aria-hidden="true">z</span>
           <span class="brand-name">zomato<em>lite</em></span>
         </a>
-        <p class="header-tagline">Find a restaurant. Read the truth. Share yours.</p>
+        <div class="header-side">
+          <p class="header-tagline">Find a restaurant. Read the truth. Share yours.</p>
+          <span class="header-badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 3 5 6v5c0 4.4 3 7.6 7 10 4-2.4 7-5.6 7-10V6l-7-3Z" />
+              <path d="m9.4 12 1.8 1.8 3.5-3.7" />
+            </svg>
+            Anonymous reviews
+          </span>
+        </div>
       </div>
     </header>
 
@@ -30,7 +48,31 @@
     <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 
     <footer class="site-footer">
-      <p>A learning project inspired by Zomato&rsquo;s design. Not an official Zomato product.</p>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-mark" aria-hidden="true">z</span>
+          <div>
+            <p class="footer-name">zomato <em>lite</em></p>
+            <p class="footer-tagline">Honest reviews from real diners.</p>
+          </div>
+        </div>
+        <p class="footer-note">
+          A learning project inspired by Zomato&rsquo;s design. Not an official Zomato product.
+          <span>Photography via <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>.</span>
+        </p>
+        <a
+          class="footer-link"
+          href="https://github.com/madhurajyalakshmi0101-rgb/Zomatolite-7.Dec"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View source
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </a>
+      </div>
     </footer>
 
     <script type="module" src="/app.js"></script>
