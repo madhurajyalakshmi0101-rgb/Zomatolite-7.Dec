@@ -9,7 +9,7 @@ rating of your own — no account, no ordering.
 Built to the **Zomato Lite PRD v2.0** with plain HTML, CSS and vanilla JavaScript on the
 frontend, Vercel serverless functions on the backend, and Neon Postgres for shared data.
 
-- **Live app:** _added after deployment_
+- **Live app:** https://zomatolite-7-dec.vercel.app
 - **Repository:** https://github.com/madhurajyalakshmi0101-rgb/Zomatolite-7.Dec
 
 > This is a learning project inspired by Zomato's design. It is not an official Zomato
