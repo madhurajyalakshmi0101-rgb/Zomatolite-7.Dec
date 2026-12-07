@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zomato Lite — Find a restaurant. Read the truth.</title>
+    <meta
+      name="description"
+      content="Zomato Lite is a simple, anonymous way to search restaurants, read honest ratings and reviews, and share your own. No account needed."
+    />
+    <meta name="theme-color" content="#e23744" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e23744'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">z</span>
+          <span class="brand-name">zomato<em>lite</em></span>
+        </a>
+        <p class="header-tagline">Find a restaurant. Read the truth. Share yours.</p>
+      </div>
+    </header>
+
+    <main id="app" class="app" tabindex="-1"></main>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <p>A learning project inspired by Zomato&rsquo;s design. Not an official Zomato product.</p>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
